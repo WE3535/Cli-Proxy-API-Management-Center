@@ -61,11 +61,6 @@ const buildCommand = ({
     `CPA_BASE_URL=${safeBaseUrl}`,
     `CPA_TOKEN=${safeToken}`,
     '',
-    'if [ "$CPA_BASE_URL" = "PASTE_CPA_BASE_URL_HERE" ]; then',
-    '  echo "请先把 CPA_BASE_URL 替换为实际的 CPA API 地址。"',
-    '  exit 1',
-    'fi',
-    '',
     'is_cpa_config() {',
     '  [ -f "$CONFIG_PATH" ] && LC_ALL=C grep -aEq \'^[[:space:]]*model_provider[[:space:]]*=[[:space:]]*"cpa"\' "$CONFIG_PATH"',
     '}',
@@ -82,6 +77,11 @@ const buildCommand = ({
 
   if (mode === 'cpa') {
     lines.push(
+      'if [ "$CPA_BASE_URL" = "PASTE_CPA_BASE_URL_HERE" ]; then',
+      '  echo "请先把 CPA_BASE_URL 替换为实际的 CPA API 地址。"',
+      '  exit 1',
+      'fi',
+      '',
       'if [ -f "$CONFIG_PATH" ] && ! is_cpa_config; then',
       '  cp "$CONFIG_PATH" "$ACCOUNT_BACKUP"',
       '  echo "已保存账号/插件模式配置：$ACCOUNT_BACKUP"',
