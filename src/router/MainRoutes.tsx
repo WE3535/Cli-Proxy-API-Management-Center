@@ -19,6 +19,7 @@ import { QuotaPage } from '@/pages/QuotaPage';
 import { ConfigPage } from '@/pages/ConfigPage';
 import { LogsPage } from '@/pages/LogsPage';
 import { SystemPage } from '@/pages/SystemPage';
+import { CodexCommandsPage } from '@/pages/CodexCommandsPage';
 
 const mainRoutes = [
   { path: '/', element: <DashboardPage /> },
@@ -74,6 +75,7 @@ const mainRoutes = [
   { path: '/config', element: <ConfigPage /> },
   { path: '/logs', element: <LogsPage /> },
   { path: '/system', element: <SystemPage /> },
+  { path: '/codex-commands', element: <CodexCommandsPage /> },
   { path: '*', element: <Navigate to="/" replace /> },
 ];
 
